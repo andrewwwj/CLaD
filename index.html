@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLaD — Project Page</title>
+  <meta name="description" content="CLaD: Planning with Grounded Foresight via Cross-Modal Latent Dynamics" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<!--  <header class="site-header">-->
+<!--    <div class="container nav-wrap">-->
+<!--      <a class="brand" href="#">CLaD</a>-->
+<!--      <nav class="nav">-->
+<!--        <a href="#overview">Overview</a>-->
+<!--        <a href="#method">Method</a>-->
+<!--        <a href="#results">Results</a>-->
+<!--&lt;!&ndash;        <a href="#ablations">Ablations</a>&ndash;&gt;-->
+<!--        <a href="#citation">Citation</a>-->
+<!--      </nav>-->
+<!--    </div>-->
+<!--  </header>-->
+  <div class="top-banner">
+      <div class="banner-inner">
+        <a href="https://cvpr.thecvf.com/" target="_blank" rel="noopener noreferrer">
+          <img src="https://cvpr.thecvf.com/static/core/img/cvpr-navbar-logo.svg" alt="CVPR">
+        </a>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+  <!--        <a href="#ablations">Ablations</a>-->
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+<!--        <p class="eyebrow">Project Page</p>-->
+        <h1>CLaD: Planning with Grounded Foresight via Cross-Modal Latent Dynamics</h1>
+        <p class="highlight-badge">CVPR 2026 Highlight</p>
+        <p class="authors">
+          Andrew Jeong · Jaemin Kim · Sebin Lee · Sung-Eui Yoon*
+        </p>
+        <p class="affiliation">KAIST</p>
+        <div class="button-row">
+          <a class="button primary" href="assets/pdf/CLaD_CVPR_2026.pdf">Paper</a>
+          <a class="button" href="https://github.com">Code</a>
+          <a class="button" href="#citation">BibTeX</a>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="assets/img/CLaD_abstract.png" alt="CLaD teaser overview" />
+          <figcaption>
+            Overview of CLaD. (a) Conventional approaches either generate semantic artifacts (e.g., subgoal images or texts), or plan in unimodal latent spaces that lack cross-modal understanding. (b) CLaD learns cross-modal latent dynamics to predict grounded latent foresights, which condition a diffusion policy for action generation. CLaD achieves 94.7% with only 0.66B parameters, competitive with OpenVLA (7B) and π<sub>0.5</sub> (3.3B).
+          </figcaption>
+        </figure>
+<!--        <p class="hero-summary">-->
+<!--          Robotic manipulation involves kinematic and semantic transitions that are inherently coupled via underlying actions. However, existing approaches plan within either semantic or latent space without explicitly aligning these cross-modal transitions. To address this, we propose CLaD, a framework that models how proprioceptive and semantic states jointly evolve under actions through asymmetric cross-attention that allows kinematic transitions to query semantic ones. CLaD predicts grounded latent foresights via self-supervised objectives with EMA target encoders and auxiliary reconstruction losses, preventing representation collapse while anchoring predictions to observable states. Predicted foresights are modulated with observations to condition a diffusion policy for action generation. On LIBERO-LONG benchmark, CLaD achieves 94.7% success rate, competitive with large VLAs with significantly fewer parameters.-->
+<!--        </p>-->
+
+<!--        <div class="metrics-grid">-->
+<!--          <article class="metric-card">-->
+<!--            <div class="metric">94.7%</div>-->
+<!--            <div class="metric-label">LIBERO-LONG average success rate</div>-->
+<!--          </article>-->
+<!--          <article class="metric-card">-->
+<!--            <div class="metric">0.66B</div>-->
+<!--            <div class="metric-label">Total parameters</div>-->
+<!--          </article>-->
+<!--          <article class="metric-card">-->
+<!--            <div class="metric">25 Hz</div>-->
+<!--            <div class="metric-label">Inference throughput</div>-->
+<!--          </article>-->
+<!--          <article class="metric-card">-->
+<!--            <div class="metric">4 GB</div>-->
+<!--            <div class="metric-label">Runtime memory</div>-->
+<!--          </article>-->
+<!--        </div>-->
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Overview</p>
+          <h2>Core Contributions</h2>
+        </div>
+
+
+<!--        <div class="content narrow">-->
+<!--          <p>-->
+<!--            The strongest storyline for the project page is:-->
+<!--            <strong>do not align static states; model how modalities change together under actions.</strong>-->
+<!--            CLaD captures how semantic transitions and proprioceptive transitions co-evolve, converts the shared-->
+<!--            dynamics into grounded latent foresight, and uses that foresight as an implicit subgoal for a diffusion policy.-->
+<!--          </p>-->
+<!--        </div>-->
+
+        <div class="card-grid three">
+          <article class="info-card">
+            <h3>Cross-Modal Latent Dynamics</h3>
+            <p>
+              We propose a cross-modal dynamics model that learns how proprioceptive and semantic transitions jointly evolve under actions via asymmetric cross-attention, interpreting a semantic transition through a proprioceptive transition cue.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Grounded Latent Foresight</h3>
+            <p>
+              We introduce a two-stage training framework that predicts compact future latent states from the shared cross-modal dynamics, which are grounded to observable quantities, enabling them to serve as subgoals for diffusion-based control.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Parameter-Efficient Planning</h3>
+            <p>
+              CLaD achieves competitive performance to OpenVLA (7B) and π0.5 (3.3B) on LIBERO-LONG with significantly fewer parameters (0.66B), demonstrating that grounded latent foresight enables efficient and scalable robot planning within a compact latent space.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Method</p>
+          <h2>Planning with Cross-Modal Latent Dynamics</h2>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="assets/img/CLaD_method.png" alt="CLaD method architecture" />
+          <figcaption>
+            <strong>Stage 1</strong>: Learn cross-modal latent dynamics via asymmetric cross-attention and predict grounded latent foresights supervised by EMA targets with reconstruction losses.
+            <br>
+            <strong>Stage 2</strong>: Modulate foresights with observations via FiLM layers to condition a diffusion policy for action generation.
+          </figcaption>
+        </figure>
+
+        <div class="method-steps">
+          <div class="method-step">
+            <span class="step-index">Cross-modal Latent Dynamics</span>
+            <p>Rather than aligning static states across modalities, CLaD learns how proprioceptive and semantic transitions co-evolve under actions via asymmetric cross-attention, capturing their shared dynamic context.</p>
+          </div>
+          <div class="method-step">
+            <span class="step-index">Learning Grounded Latent Foresight</span>
+            <p>From the learned cross-modal dynamics, lightweight MLPs predict future latent states supervised by EMA target encoders, while auxiliary reconstruction losses ground these foresights to observable quantities and prevent representation collapse.</p>
+          </div>
+          <div class="method-step">
+            <span class="step-index">Diffusion Policy Guided by Latent Foresight</span>
+            <p>Predicted latent foresights are modulated with current observations via FiLM layers and condition a diffusion policy for action generation, serving as implicit subgoals without the overhead of explicit semantic artifact generation.</p>
+          </div>
+        </div>
+        </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Results</p>
+          <h2>Efficient, while Effective Planning of CLaD</h2>
+        </div>
+
+        <div class="method-steps" style="grid-template-columns:1fr">
+          <div class="method-step">
+            <span class="step-index" style="font-size: 1.2rem;">Performance on long-horizon planning</span>
+            <p>
+              CLaD reaches the best average success rate on LIBERO-LONG (<strong>94.7%, 0.66B</strong>), compared to large VLAs, such as
+              OpenVLA (<strong>93.8%, 7B</strong>) and π<sub>0.5</sub> (<strong>93.2%, 3.3B</strong>) with much fewer parameters.
+            </p>
+            <figure class="paper-figure">
+              <img src="assets/img/CLaD_results.png" alt="Benchmark comparison chart" />
+              <figcaption>
+                Performance comparison on LIBERO-LONG benchmark.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="method-step">
+            <span class="step-index" style="font-size: 1.2rem;">Computational efficiency</span>
+            <p>
+              CLaD runs at <strong>25 Hz</strong> with only <strong>4 GB</strong> memory,
+              versus OpenVLA at 6 Hz / 15 GB and π<sub>0.5</sub> at 10 Hz / 19 GB.
+              Among latent planning methods, CLaD achieves <strong>94.7%</strong> success rate
+              with a planning latency of just <strong>0.012 s</strong>, outperforming
+              UVA (90.0%) and LBP (88.6%) while maintaining real-time deployment capability.
+            </p>
+            <div class="card-grid two">
+              <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Avg. SR (%)</th>
+                      <th>Params (B)</th>
+                      <th>Inference (Hz)</th>
+                      <th>Memory (GB)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>OpenVLA</td>
+                      <td>93.8</td>
+                      <td>7.0</td>
+                      <td>6</td>
+                      <td>15</td>
+                    </tr>
+                    <tr>
+                      <td>π<sub>0.5</sub></td>
+                      <td>93.2</td>
+                      <td>3.3</td>
+                      <td>10</td>
+                      <td>19</td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td>CLaD</td>
+                      <td>94.7</td>
+                      <td>0.66</td>
+                      <td>25</td>
+                      <td>4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Params (B)</th>
+                      <th>Planning Time (s)</th>
+                      <th>Avg. SR (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>UVA</td>
+                      <td>0.5</td>
+                      <td>0.195</td>
+                      <td>90.0</td>
+                    </tr>
+                    <tr>
+                      <td>LBP</td>
+                      <td>0.19</td>
+                      <td>0.008</td>
+                      <td>88.6</td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td>CLaD</td>
+                      <td>0.66</td>
+                      <td>0.012</td>
+                      <td>94.7</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!--    <section id="ablations" class="section alt">-->
+<!--      <div class="container">-->
+<!--        <div class="section-heading">-->
+<!--          <p class="section-kicker">Ablations</p>-->
+<!--          <h2>Why the method works</h2>-->
+<!--        </div>-->
+
+<!--        <div class="card-grid two">-->
+<!--          <article class="info-card">-->
+<!--            <h3>Cross-modal foresight matters</h3>-->
+<!--            <figure class="paper-figure compact">-->
+<!--              <img src="assets/img/modality-ablation.svg" alt="Modality contribution ablation" />-->
+<!--            </figure>-->
+<!--            <p>-->
+<!--              Full cross-modal foresight outperforms policy-only and single-modality variants.-->
+<!--              In particular, semantic foresight remains strong, while proprioceptive foresight alone is insufficient.-->
+<!--            </p>-->
+<!--          </article>-->
+
+<!--          <article class="info-card">-->
+<!--            <h3>Grounding via reconstruction matters</h3>-->
+<!--            <figure class="paper-figure compact">-->
+<!--              <img src="assets/img/reconstruction-ablation.svg" alt="Reconstruction ablation" />-->
+<!--            </figure>-->
+<!--            <p>-->
+<!--              Removing the reconstruction objective drops performance from <strong>94.7%</strong> to-->
+<!--              <strong>86.1%</strong>, showing that latent foresight must remain grounded in observable states.-->
+<!--            </p>-->
+<!--          </article>-->
+<!--        </div>-->
+
+<!--        <div class="callout">-->
+<!--          <h3>Recommended narration for the page</h3>-->
+<!--          <p>-->
+<!--            A good top-tier project page does not repeat the entire paper. It surfaces one main claim,-->
+<!--            one architecture figure, two or three result highlights, and only the ablations that directly-->
+<!--            strengthen the central story.-->
+<!--          </p>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </section>-->
+
+    <section id="citation" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Citation</p>
+          <h2>BibTeX</h2>
+        </div>
+
+        <div class="bibtex-wrap">
+<pre id="bibtex">@inproceedings{jeong2026clad,
+  title     = {CLaD: Planning with Grounded Foresight via Cross-Modal Latent Dynamics},
+  author    = {Jeong, Andrew and Kim, Jaemin and Lee, Sebin and Yoon, Sung-Eui},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</pre>
+          <button id="copyBibtex" class="button">Copy BibTeX</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!--  <footer class="site-footer">-->
+<!--    <div class="container footer-wrap">-->
+<!--      <p>Built as a lightweight static site for GitHub Pages.</p>-->
+<!--      <p class="muted">Replace placeholder links, author URLs, and figure exports before publishing.</p>-->
+<!--    </div>-->
+<!--  </footer>-->
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
